@@ -1,0 +1,11 @@
+[
+  {
+    "id": "20261204-172252-hello",
+    "project": "hello",
+    "built": "2026-12-04T17:22:52+00:00",
+    "message": "BotBench student starter: welcome guide, AI instructions, cloud build and firmware page",
+    "commit": "0362edc",
+    "manifest": "firmware/20261204-172252-hello/manifest.json",
+    "bytes": 8388608
+  }
+]
