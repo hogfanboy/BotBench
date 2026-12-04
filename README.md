@@ -28,9 +28,10 @@ BotBench S3 is a robotics board with a computer chip (an ESP32) and lots of part
 GitHub is the website where your projects are saved and turned into firmware for the board.
 
 1. Go to **[github.com/signup](https://github.com/signup)**.
-2. Enter your email, make a password, and pick a **username**. Don't use your full real name; something like `sam-builds-bots` is good.
-3. Type in the code GitHub emails you.
-4. Write your username and password somewhere safe. You'll need them every session.
+2. Click **Continue with Google** and pick your **school Google account**. Then you don't need a new password: you sign in to GitHub with your school login.
+   *(If that doesn't work at your school, sign up with your email and a new password instead, and write the password somewhere safe.)*
+3. Pick a **username**. Don't use your full real name; something like `sam-builds-bots` is good.
+4. Write your username down. You'll need it for your firmware page.
 5. Come back to this page for Step 2.
 
 ## Step 2: Turn on the AI helper (GitHub Copilot)
