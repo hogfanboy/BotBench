@@ -1,0 +1,79 @@
+# BotBench: guide for club leaders and helpers
+
+## How it fits together
+
+```
+ Student's copy of BotBench on GitHub (made with "Use this template")
+   │  Student asks the AI in a Codespace chat, in plain English
+   ▼
+ Copilot (Agent mode) writes projects/<name>/<name>.ino, runs tools/bb build,
+ fixes its own errors, then runs tools/bb publish (save + push to GitHub)
+   ▼
+ GitHub Actions (.github/workflows/build.yml) compiles every changed project
+ with arduino-cli and adds the firmware to the gh-pages branch
+   ▼
+ Student's firmware page  https://<username>.github.io/botbench/
+   Dropdown of every build, newest first → "Put it on my board" (ESP Web Tools)
+```
+
+- Nothing is installed on the Chromebook. Chrome talks to the board over Web Serial.
+- Every published build is kept, so the firmware page doubles as the student's portfolio.
+- `AGENTS.md` (copied to `.github/copilot-instructions.md`) tells the AI about the board, the pins, the safety rules, and that the student doesn't code.
+
+## Why these choices
+
+**"Use this template", not clone or fork.** Cloning needs git on a computer, which students don't have. A fork stays linked to this repo, has Actions turned off until the student finds the switch, and shows "forked from" on every page. "Use this template" is one click, gives a clean copy that runs the build straight away, and doesn't copy anyone else's firmware (the `gh-pages` branch isn't copied).
+
+**Codespaces chat, not a chat-only website (as of December 2026).**
+- The cleanest chat-only option is the *Copilot coding agent* (write what you want in an issue or at github.com/copilot/agents, Copilot makes the change). GitHub's plans page lists it for **paid plans** only (Pro, Pro+, Max, Business, Enterprise), not Copilot Free, and the Student plan isn't documented to include it. This repo is already set up for it (`.github/workflows/copilot-setup-steps.yml`), so it's an easy upgrade if the club gets paid seats.
+- *Copilot Chat on github.com* is free and chat-only, but it can't build the firmware to check it, so the student would get code that may not compile. Not recommended as the main path.
+- A **Codespace** shows VS Code, but `.devcontainer/devcontainer.json` opens it with the chat maximised and the file browser hidden. The AI can build, fix errors and publish by itself, which is what makes it work for non-coders.
+
+**Firmware on GitHub Pages, not Releases.** The browser installer needs to download the `.bin` from the same website as the page. GitHub Release downloads don't allow that, so each build goes into the `gh-pages` branch under `firmware/<date>-<project>/`, with `firmware/list.json` listing them.
+
+## Accounts and AI plan (check before the first session)
+
+- **GitHub accounts need age 13+.**
+- **Copilot Free** works for this setup, but its monthly AI allowance is small. In June 2026 students on the free and Student tiers reported running out after about ten Agent requests (GitHub community discussion #197557). **Test a full session with one student account before relying on it.** If it runs out, options are Copilot Student (GitHub Education, eligibility re-checked monthly; sign-ups were paused in spring 2026 and reopened gradually from 16 June 2026), or paid seats for a club GitHub organisation.
+- **Codespaces:** free personal accounts include about 60 hours a month on the default 2-core machine. Students should close the tab when done; codespaces stop after 30 minutes idle.
+- **Actions:** free for public repos. Private copies would need a paid plan for Pages, so keep copies public and keep personal details out.
+
+Sources: [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans), [Copilot for students](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students), [plan changes FAQ](https://github.com/orgs/community/discussions/197089), [student credit reports](https://github.com/orgs/community/discussions/197557).
+
+## First session checklist (per student)
+
+1. GitHub account made, username and password written down.
+2. Copilot turned on at github.com/copilot.
+3. Copy made with **Make my copy** (named `botbench`, public).
+4. Actions tab: the first "Build firmware" run is green.
+5. Settings → Pages → Branch **gh-pages** → Save, then the firmware page opens.
+6. Codespace created, chat answers.
+7. Board plugged in, `hello` firmware installed from the firmware page: screen says BotBench, ring shows a rainbow.
+
+## School IT checklist (before the first session)
+
+Test on one managed student Chromebook. Ask IT to allow anything that fails.
+
+1. **Web Serial is allowed.** Open a firmware page, click *Put it on my board*. If no port list appears, IT must allow serial for `https://*.github.io` (Chrome policies `DefaultSerialGuardSetting` / `SerialAskForUrls`).
+2. **The board shows up** in the port list (some managed Chromebooks restrict USB devices).
+3. **Sites load:** github.com, *.github.io, *.githubusercontent.com, *.github.dev, *.app.github.dev, and Copilot.
+4. **Sign-up works:** students can create GitHub accounts from a school email.
+5. **A Codespace opens** and Copilot Chat answers in it.
+
+## When a student is stuck
+
+| Problem | Fix |
+|---|---|
+| Board not in the port list | Different cable (some only charge). Then BOOT + RESET (hold BOOT, tap RESET, let go of BOOT). |
+| Install stops part way | BOOT + RESET, then install again. Press RESET after it finishes. |
+| Firmware page says 404 | Pages not turned on (step 5), or the first build hasn't finished. Check the Actions tab. |
+| Nothing new on the firmware page | Actions tab: a red ❌ means the build failed. Copy the error into the AI chat. |
+| The AI changed the wrong project | Tell it: "Put projects/<name> back the way it was before." |
+| AI says it ran out of requests | Monthly Copilot limit reached. See *Accounts and AI plan*. |
+| Codespace is gone | Codespaces are deleted after 30 days unused. Make a new one; the work is safe on GitHub. |
+
+## For maintainers
+
+- **Pins:** `board/botbench-s3.yaml` is the source of truth (pin map v12). If the board changes, update it, `lib/BotBench/src/BotBenchPins.h` and the table in `AGENTS.md` together, then copy `AGENTS.md` to `.github/copilot-instructions.md` (the build warns if they differ).
+- **Versions:** the ESP32 core, libraries and board settings are pinned in `tools/bb.py`. Change them once a term, after testing on a real board.
+- **Students' copies don't update themselves** when this template changes. Fixes to `AGENTS.md` or the firmware page reach existing students only if they copy the file over (or ask the AI to).

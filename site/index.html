@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My BotBench firmware</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #5b6475; --line: #dde1e8;
+    --accent: #1f6feb; --accent-text: #ffffff; --warn-bg: #fff4d6; --warn-line: #f0c75e;
+    --bad-bg: #ffe3e3; --bad-line: #f08c8c; --ok: #1a7f37;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --card: #1b2029; --text: #e7eaf0; --muted: #9aa3b5; --line: #2d3442;
+      --accent: #4c8dff; --accent-text: #0b0e13; --warn-bg: #3a3014; --warn-line: #7a6421;
+      --bad-bg: #3d1d1d; --bad-line: #8a3a3a; --ok: #4fc06b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--bg); color: var(--text); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > div { flex: 1 1 200px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .install { margin-top: 8px; }
+  .bigbtn { display: inline-block; font: inherit; font-weight: 700; font-size: 18px; padding: 12px 28px; border: 0;
+            border-radius: 10px; background: var(--accent); color: var(--accent-text); cursor: pointer; }
+  .bigbtn:disabled { opacity: .5; cursor: default; }
+  .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  .note { border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid; }
+  .warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .bad { background: var(--bad-bg); border-color: var(--bad-line); }
+  ol { padding-left: 22px; margin: 8px 0 0; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .count { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🤖 My BotBench firmware</h1>
+  <p class="sub" id="who">Everything you have built, newest first. Pick one and put it on your board.</p>
+
+  <div class="note bad" id="nobrowser" hidden>
+    <strong>This browser can't talk to the board.</strong> Open this page in <strong>Chrome</strong> or <strong>Edge</strong>
+    (a Chromebook is fine). Safari and Firefox don't work.
+  </div>
+
+  <div class="card" id="empty" hidden>
+    <h2 style="margin-top:0">No firmware yet</h2>
+    <p>Ask the AI to make something for your board, then say <strong>"publish it"</strong>.
+       About 2 minutes later it shows up here.</p>
+    <button class="bigbtn" onclick="load()">Check again</button>
+  </div>
+
+  <div class="note bad" id="loaderror" hidden></div>
+
+  <div class="card" id="picker" hidden>
+    <div class="row">
+      <div>
+        <label for="project">Project</label>
+        <select id="project"></select>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label for="fw">Firmware (newest at the top)</label>
+      <select id="fw"></select>
+      <div class="count" id="count"></div>
+    </div>
+
+    <dl>
+      <dt>Project</dt><dd id="d-project"></dd>
+      <dt>Built</dt><dd id="d-built"></dd>
+      <dt>What changed</dt><dd id="d-msg"></dd>
+    </dl>
+
+    <div class="install">
+      <esp-web-install-button id="installer">
+        <button slot="activate" class="bigbtn">Put it on my board</button>
+        <span slot="unsupported"><strong>Use Chrome or Edge to install.</strong></span>
+        <span slot="not-allowed"><strong>This page must be opened over https.</strong></span>
+      </esp-web-install-button>
+    </div>
+    <p class="count">Next to Install, the same window also has <strong>Logs &amp; Console</strong>:
+       it shows what the board prints, which you can copy back to the AI.</p>
+    <p class="count"><button class="link" onclick="load()">Refresh the list</button> (new builds take about 2 minutes)</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">How to put it on the board</h2>
+    <ol>
+      <li>Plug the BotBench into the computer with the USB cable.</li>
+      <li>Pick your firmware above and click <strong>Put it on my board</strong>.</li>
+      <li>Choose the port in the list (it often says <em>USB JTAG/serial</em> or <em>ESP32-S3</em>) and click <strong>Connect</strong>.</li>
+      <li>Click <strong>Install</strong> and wait about 30 seconds. Don't unplug it.</li>
+      <li>The board restarts by itself and runs your project.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>Stuck? The board doesn't show up, or Install stops</summary>
+      <ol>
+        <li>Hold down the <strong>BOOT</strong> button on the ESP32.</li>
+        <li>While still holding it, press and let go of <strong>RESET</strong> (also called EN or RST).</li>
+        <li>Let go of BOOT, then try <strong>Put it on my board</strong> again.</li>
+        <li>After installing, press <strong>RESET</strong> once so the new firmware starts.</li>
+      </ol>
+      <p>Still stuck? Try a different USB cable (some only charge), or ask a club helper.</p>
+    </details>
+  </div>
+
+  <p class="count" id="repolink"></p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let items = [];
+
+  // Show who owns this page and link back to their project on GitHub
+  (function () {
+    const host = location.hostname;
+    if (host.endsWith(".github.io")) {
+      const owner = host.replace(".github.io", "");
+      const repo = location.pathname.split("/").filter(Boolean)[0] || "";
+      $("who").textContent = owner + "'s firmware. Everything built so far, newest first.";
+      const url = "https://github.com/" + owner + "/" + repo;
+      $("repolink").innerHTML = 'Your project on GitHub: <a href="' + url + '">' + url + "</a>";
+    }
+    if (!("serial" in navigator)) $("nobrowser").hidden = false;
+  })();
+
+  function when(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function fillFirmware() {
+    const proj = $("project").value;
+    const shown = items.filter((i) => proj === "*" || i.project === proj);
+    $("fw").innerHTML = "";
+    for (const i of shown) {
+      const o = document.createElement("option");
+      o.value = i.id;
+      o.textContent = when(i.built) + "  ·  " + i.project + "  ·  " + i.message;
+      $("fw").appendChild(o);
+    }
+    $("count").textContent = shown.length + (shown.length === 1 ? " build" : " builds");
+    showSelected();
+  }
+
+  function showSelected() {
+    const i = items.find((x) => x.id === $("fw").value);
+    if (!i) return;
+    $("d-project").textContent = i.project;
+    $("d-built").textContent = when(i.built);
+    $("d-msg").textContent = i.message;
+    $("installer").setAttribute("manifest", i.manifest);
+  }
+
+  async function load() {
+    $("loaderror").hidden = true;
+    try {
+      const r = await fetch("firmware/list.json", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      items = await r.json();
+    } catch (e) {
+      items = [];
+      if (location.protocol !== "file:") {
+        $("loaderror").textContent = "Couldn't load the firmware list (" + e.message + "). Try again in a minute.";
+        $("loaderror").hidden = false;
+      }
+    }
+    items.sort((a, b) => (a.built < b.built ? 1 : -1));
+    $("empty").hidden = items.length > 0;
+    $("picker").hidden = items.length === 0;
+    if (!items.length) return;
+
+    const keep = $("project").value || "*";
+    const projects = [...new Set(items.map((i) => i.project))].sort();
+    $("project").innerHTML = '<option value="*">All projects</option>' +
+      projects.map((p) => '<option value="' + p.replace(/"/g, "") + '">' + p.replace(/</g, "&lt;") + "</option>").join("");
+    $("project").value = projects.includes(keep) ? keep : "*";
+    fillFirmware();
+  }
+
+  $("project").addEventListener("change", fillFirmware);
+  $("fw").addEventListener("change", showSelected);
+  load();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+# 🤖 Welcome to BotBench
+
+BotBench S3 is a robotics board with a computer chip (an ESP32) and lots of parts on it: a screen, colour lights, a buzzer, motors, buttons and sensors.
+
+**You don't need to know how to code.** You tell an AI helper what you want the board to do, in your own words. The AI writes the code, and you put it on your board with one click. If something doesn't work, you tell the AI what happened and it fixes it.
+
+Do the steps below once, with a club helper. After that, each session starts at **Every time** further down.
+
+---
+
+## What you need
+
+- A **Chromebook or computer with Chrome** (or Edge). Safari and Firefox can't talk to the board.
+- Your **BotBench board** and its **USB cable**.
+- An **email address** you can open. You must be **13 or older** to have a GitHub account.
+
+---
+
+## Step 1: Make a GitHub account
+
+GitHub is the website where your projects are saved and turned into firmware for the board.
+
+1. Go to **[github.com/signup](https://github.com/signup)**.
+2. Enter your email, make a password, and pick a **username**. Don't use your full real name; something like `sam-builds-bots` is good.
+3. Type in the code GitHub emails you.
+4. Write your username and password somewhere safe. You'll need them every session.
+
+## Step 2: Turn on the AI helper (GitHub Copilot)
+
+1. Go to **[github.com/copilot](https://github.com/copilot)** while signed in.
+2. If it asks, click to **start using Copilot Free**.
+
+> **Club helpers:** students who are verified with GitHub Education can get the free *Copilot Student* plan instead, which may allow more questions per month. See [docs/for-club-leaders.md](docs/for-club-leaders.md).
+
+## Step 3: Make your own copy of BotBench
+
+You get your own copy of this project, where your work is saved.
+
+1. Click **[Make my copy](https://github.com/new?template_name=BotBench&template_owner=hogfanboy)**. (Or click the green **Use this template** button at the top of this page, then **Create a new repository**.)
+2. **Repository name:** type `botbench`.
+3. Leave it **Public**. Your firmware page only works on public copies, so **never put your full name, address or photos of yourself in it**.
+4. Click **Create repository**.
+
+You now have your own copy at `github.com/YOUR-USERNAME/botbench`. GitHub starts building your first firmware straight away.
+
+## Step 4: Turn on your firmware page
+
+Your firmware page is a website that lists everything you've built, so you can put it on the board.
+
+1. In your copy, click **Settings** (top of the page, the ⚙️ tab).
+2. On the left, click **Pages**.
+3. Under **Branch**, pick **gh-pages**, leave **/ (root)**, and click **Save**.
+   *If it already says "Your site is live", skip this step. If gh-pages isn't in the list yet, wait two minutes and reload the page.*
+4. After a minute your page is at **`https://YOUR-USERNAME.github.io/botbench/`**. Bookmark it! (Your username in all small letters.)
+
+## Step 5: Start the AI chat
+
+1. Go back to the main page of your copy (click **Code** at the top left).
+2. Click the green **Code** button, then the **Codespaces** tab, then **Create codespace on main**.
+3. The first time, this takes about 5 minutes while it gets the board tools ready. Later it opens in seconds.
+4. You'll see a big **chat** panel. That's the AI helper. **Ignore everything else on the screen.** The AI looks after the code and files for you.
+5. At the bottom of the chat, make sure the mode says **Agent** (click it to change). Agent mode lets the AI build and publish for you.
+
+## Step 6: Your first project
+
+Copy this into the chat, change the name and colour, and press Enter:
+
+> Make a project called **hello-me** that shows my name, **Sam**, on the screen and lights the LED ring **green**. Then publish it.
+
+The AI will write the code, check it, and publish it. When it asks to run a command, click **Allow** (or **Continue**).
+
+## Step 7: Put it on your board
+
+1. Plug your BotBench into the computer.
+2. About 2 minutes after the AI says it's published, open your firmware page: `https://YOUR-USERNAME.github.io/botbench/`
+3. Your newest firmware is at the top of the list. Click **Put it on my board**.
+4. Pick the port in the list (it often says *USB JTAG/serial* or *ESP32-S3*), click **Connect**, then **Install**.
+5. Wait about 30 seconds. The board restarts and runs your project. 🎉
+
+**Stuck?** Hold **BOOT** on the ESP32, press and let go of **RESET**, let go of **BOOT**, and try again. The firmware page has these steps too.
+
+---
+
+## Every time
+
+1. Go to **[github.com/codespaces](https://github.com/codespaces)** and click your **botbench** codespace to open the chat again.
+2. Ask for the next thing. Be exact: numbers, colours, which button. *"When I press Button 1, turn the servo to 35 degrees and beep."*
+3. Open your firmware page, pick it, and put it on the board.
+4. Test it. If it's not right, tell the AI exactly what you saw: *"The servo moved but there was no beep."*
+5. Ask the AI **why** sometimes: *"Explain in simple words how the button makes the servo move."*
+
+When you finish, close the browser tab. The codespace stops by itself after a while. (Free accounts get about 60 hours a month of codespace time.)
+
+## Showing your teacher
+
+Every firmware you've ever published stays on your firmware page, newest at the top. To show your work, open the page, pick a project from the **Project** list (or scroll the firmware list), and put it on the board.
+
+## Ideas to try
+
+| Level | Try asking for |
+|---|---|
+| Make it react | "Each button plays a different note and changes the ring colour." |
+| Make it move | "Turn the stepper half a turn every time I press the bump switch." |
+| Make it sense | "Show the distance in centimetres on the screen and beep faster as my hand gets closer." |
+| Put it together | "Make a door lock: when I tap the right RFID card the servo opens and the ring goes green." |
+| Your own robot | "I found this robot online [link]. Which of my BotBench parts does it need, and how would I wire them to my own ESP32?" |
+
+---
+
+**For club leaders and helpers:** see [docs/for-club-leaders.md](docs/for-club-leaders.md) for setup, school IT checks, and how the system works. The full design is in [docs/student-workflow-fsd.md](docs/student-workflow-fsd.md).

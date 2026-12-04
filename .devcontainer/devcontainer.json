@@ -1,0 +1,24 @@
+{
+  "name": "BotBench S3",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["GitHub.copilot", "GitHub.copilot-chat"],
+      "settings": {
+        "workbench.startupEditor": "none",
+        "workbench.secondarySideBar.defaultVisibility": "maximized",
+        "workbench.activityBar.location": "hidden",
+        "workbench.layoutControl.enabled": false,
+        "workbench.tips.enabled": false,
+        "workbench.welcomePage.walkthroughs.openOnInstall": false,
+        "chat.agent.enabled": true,
+        "chat.useAgentsMdFile": true,
+        "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+        "chat.tools.terminal.autoApprove": { "tools/bb": true },
+        "git.autofetch": true,
+        "telemetry.telemetryLevel": "off"
+      }
+    }
+  }
+}

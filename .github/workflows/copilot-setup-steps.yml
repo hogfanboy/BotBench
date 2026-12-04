@@ -1,0 +1,19 @@
+# Gets the Copilot coding agent's computer ready to build BotBench firmware
+# (used only if the student's Copilot plan includes the coding agent).
+name: Copilot setup steps
+on: workflow_dispatch
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-${{ hashFiles('tools/bb.py') }}
+      - run: python3 tools/bb.py setup
