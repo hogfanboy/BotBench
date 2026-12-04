@@ -9,7 +9,8 @@ BotBench S3 is a robotics board with a computer chip (an ESP32) and lots of part
 **This page is your guide.** The address is **github.com/hogfanboy/BotBench**. Work down it one step at a time, with a club helper.
 
 - **Keep this page open.** When a step has a link, hold **Ctrl** (on a Chromebook too) and click it, so it opens in a new tab. Come back to this tab for the next step.
-- You only do Steps 1 to 7 once. After that, every session starts at **Every time**, further down.
+- **Steps 1 and 2 can be done at home** before your first club session. They only need an email address.
+- You only do Steps 1 to 8 once. After that, every session starts at **Every time**, further down.
 - **Already made your own copy?** This same guide is in your copy too. Skip Step 3 and carry on from where you stopped.
 
 ---
@@ -50,25 +51,28 @@ You get your own copy of this project, where your work is saved.
 
 You now have your own copy at `github.com/YOUR-USERNAME/botbench`. GitHub starts building your first firmware straight away.
 
-## Step 4: Turn on your firmware page
+## Step 4: Start the AI chat
+
+1. On your copy's page, click the green **Code** button, then the **Codespaces** tab, then **Create codespace on main**.
+2. A new tab opens. **The first time, it takes about 5 minutes** to get the board tools ready. Leave it loading, go back to your copy's tab, and do Step 5 while you wait.
+
+## Step 5: Turn on your firmware page (while the chat loads)
 
 Your firmware page is a website that lists everything you've built, so you can put it on the board.
 
 1. In your copy, click **Settings** (top of the page, the ⚙️ tab).
 2. On the left, click **Pages**.
 3. Under **Branch**, pick **gh-pages** (not *main*), leave **/ (root)**, and click **Save**.
-   *If it already says "Your site is live", skip this step. If gh-pages isn't in the list yet, wait two minutes and reload the page.*
-4. After a minute your page is at **`https://YOUR-USERNAME.github.io/botbench/`**. Bookmark it! (Your username in all small letters.) If that page shows this welcome text instead of a firmware list, the branch is set to *main*: change it to **gh-pages**.
+   *If gh-pages isn't in the list yet, GitHub is still making your first firmware. Wait a minute and reload the page.*
+4. After a minute your page is at **`https://YOUR-USERNAME.github.io/botbench/`** (your username in small letters). Bookmark it! If it shows this welcome text instead of a firmware list, the branch is set to *main*: change it to **gh-pages**.
 
-## Step 5: Start the AI chat
+## Step 6: Meet the AI
 
-1. Go back to the main page of your copy (click **Code** at the top left).
-2. Click the green **Code** button, then the **Codespaces** tab, then **Create codespace on main**.
-3. The first time, this takes about 5 minutes while it gets the board tools ready. Later it opens in seconds.
-4. You'll see a big **chat** panel. That's the AI helper. **Ignore everything else on the screen.** The AI looks after the code and files for you.
-5. At the bottom of the chat, make sure the mode says **Agent** (click it to change). Agent mode lets the AI build and publish for you.
+1. Go back to the codespace tab. When it's ready, there's a **Chat** panel on the right.
+2. Click the **⤢ maximise** button at the top-right corner of the Chat panel, so the chat fills the screen. **Ignore everything else.** The AI looks after the code and files for you.
+3. Type `hi` and press Enter. If it asks you to sign in or to turn on Copilot, say yes.
 
-## Step 6: Your first project
+## Step 7: Your first project
 
 Copy this into the chat, change the name and colour, and press Enter:
 
@@ -76,7 +80,7 @@ Copy this into the chat, change the name and colour, and press Enter:
 
 The AI will write the code, check it, and publish it. When it asks to run a command, click **Allow** (or **Continue**).
 
-## Step 7: Put it on your board
+## Step 8: Put it on your board
 
 1. Plug your BotBench into the computer.
 2. About 2 minutes after the AI says it's published, open your firmware page: `https://YOUR-USERNAME.github.io/botbench/`
@@ -90,7 +94,7 @@ The AI will write the code, check it, and publish it. When it asks to run a comm
 
 ## Every time
 
-1. Go to **[github.com/codespaces](https://github.com/codespaces)** and click your **botbench** codespace to open the chat again.
+1. Go to **[github.com/codespaces](https://github.com/codespaces)** and click your **botbench** codespace to open the chat again. Click **⤢** on the Chat panel to make it big.
 2. Ask for the next thing. Be exact: numbers, colours, which button. *"When I press Button 1, turn the servo to 35 degrees and beep."*
 3. Open your firmware page, pick it, and put it on the board.
 4. Test it. If it's not right, tell the AI exactly what you saw: *"The servo moved but there was no beep."*

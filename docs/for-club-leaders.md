@@ -44,6 +44,8 @@ Sources: [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/p
 
 Give students one link to start from: **github.com/hogfanboy/BotBench** (write it on the board or the kit card). The page they land on is the step-by-step guide.
 
+To save club time, ask students to do Steps 1 and 2 (GitHub account and Copilot) at home first. They only need an email address, and it avoids a room full of sign-up emails at once.
+
 1. GitHub account made, username and password written down.
 2. Copilot turned on at github.com/copilot.
 3. Copy made with **Make my copy** (named `botbench`, public).
