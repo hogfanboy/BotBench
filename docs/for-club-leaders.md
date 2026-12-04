@@ -42,6 +42,8 @@ Sources: [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/p
 
 ## First session checklist (per student)
 
+Give students one link to start from: **github.com/hogfanboy/BotBench** (write it on the board or the kit card). The page they land on is the step-by-step guide.
+
 1. GitHub account made, username and password written down.
 2. Copilot turned on at github.com/copilot.
 3. Copy made with **Make my copy** (named `botbench`, public).

@@ -4,7 +4,13 @@ BotBench S3 is a robotics board with a computer chip (an ESP32) and lots of part
 
 **You don't need to know how to code.** You tell an AI helper what you want the board to do, in your own words. The AI writes the code, and you put it on your board with one click. If something doesn't work, you tell the AI what happened and it fixes it.
 
-Do the steps below once, with a club helper. After that, each session starts at **Every time** further down.
+## 👉 Start here
+
+**This page is your guide.** The address is **github.com/hogfanboy/BotBench**. Work down it one step at a time, with a club helper.
+
+- **Keep this page open.** When a step has a link, hold **Ctrl** (on a Chromebook too) and click it, so it opens in a new tab. Come back to this tab for the next step.
+- You only do Steps 1 to 7 once. After that, every session starts at **Every time**, further down.
+- **Already made your own copy?** This same guide is in your copy too. Skip Step 3 and carry on from where you stopped.
 
 ---
 
@@ -24,6 +30,7 @@ GitHub is the website where your projects are saved and turned into firmware for
 2. Enter your email, make a password, and pick a **username**. Don't use your full real name; something like `sam-builds-bots` is good.
 3. Type in the code GitHub emails you.
 4. Write your username and password somewhere safe. You'll need them every session.
+5. Come back to this page for Step 2.
 
 ## Step 2: Turn on the AI helper (GitHub Copilot)
 
