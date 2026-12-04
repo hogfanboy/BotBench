@@ -49,9 +49,9 @@ Your firmware page is a website that lists everything you've built, so you can p
 
 1. In your copy, click **Settings** (top of the page, the ⚙️ tab).
 2. On the left, click **Pages**.
-3. Under **Branch**, pick **gh-pages**, leave **/ (root)**, and click **Save**.
+3. Under **Branch**, pick **gh-pages** (not *main*), leave **/ (root)**, and click **Save**.
    *If it already says "Your site is live", skip this step. If gh-pages isn't in the list yet, wait two minutes and reload the page.*
-4. After a minute your page is at **`https://YOUR-USERNAME.github.io/botbench/`**. Bookmark it! (Your username in all small letters.)
+4. After a minute your page is at **`https://YOUR-USERNAME.github.io/botbench/`**. Bookmark it! (Your username in all small letters.) If that page shows this welcome text instead of a firmware list, the branch is set to *main*: change it to **gh-pages**.
 
 ## Step 5: Start the AI chat
 
