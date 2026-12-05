@@ -8,7 +8,6 @@
       "settings": {
         "workbench.startupEditor": "none",
         "workbench.secondarySideBar.defaultVisibility": "maximized",
-        "workbench.activityBar.location": "hidden",
         "workbench.layoutControl.enabled": false,
         "workbench.tips.enabled": false,
         "workbench.welcomePage.walkthroughs.openOnInstall": false,
