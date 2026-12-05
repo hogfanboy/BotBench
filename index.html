@@ -3,150 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My BotBench firmware</title>
+<title>My BotBench | Firmware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/mwr.css">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<style>
-  :root {
-    --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #5b6475; --line: #dde1e8;
-    --accent: #1f6feb; --accent-text: #ffffff; --warn-bg: #fff4d6; --warn-line: #f0c75e;
-    --bad-bg: #ffe3e3; --bad-line: #f08c8c; --ok: #1a7f37;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151b; --card: #1b2029; --text: #e7eaf0; --muted: #9aa3b5; --line: #2d3442;
-      --accent: #4c8dff; --accent-text: #0b0e13; --warn-bg: #3a3014; --warn-line: #7a6421;
-      --bad-bg: #3d1d1d; --bad-line: #8a3a3a; --ok: #4fc06b;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 20px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-  label { display: block; font-weight: 600; margin-bottom: 6px; }
-  select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line);
-           background: var(--bg); color: var(--text); }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .row > div { flex: 1 1 200px; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0; }
-  dt { color: var(--muted); }
-  dd { margin: 0; overflow-wrap: anywhere; }
-  .install { margin-top: 8px; }
-  .bigbtn { display: inline-block; font: inherit; font-weight: 700; font-size: 18px; padding: 12px 28px; border: 0;
-            border-radius: 10px; background: var(--accent); color: var(--accent-text); cursor: pointer; }
-  .bigbtn:disabled { opacity: .5; cursor: default; }
-  .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
-  .note { border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid; }
-  .warn { background: var(--warn-bg); border-color: var(--warn-line); }
-  .bad { background: var(--bad-bg); border-color: var(--bad-line); }
-  ol { padding-left: 22px; margin: 8px 0 0; }
-  li { margin: 4px 0; }
-  a { color: var(--accent); }
-  .count { color: var(--muted); font-size: 15px; margin-top: 6px; }
-  details summary { cursor: pointer; font-weight: 600; }
-  [hidden] { display: none !important; }
-</style>
 </head>
 <body>
-<main>
-  <h1>🤖 My BotBench firmware</h1>
-  <p class="sub" id="who">Everything you have built, newest first. Pick one and put it on your board.</p>
+  <nav class="topbar">
+    <a class="pill-link" href="https://mustangwayrobots.github.io/">
+      <svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>Main portal</a>
+    <span style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <a class="pill-link" href="start/">Guide</a>
+      <a class="pill-link" id="codelink" href="https://github.com/">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>My code</a>
+    </span>
+  </nav>
 
-  <div class="note bad" id="nobrowser" hidden>
-    <strong>This browser can't talk to the board.</strong> Open this page in <strong>Chrome</strong> or <strong>Edge</strong>
-    (a Chromebook is fine). Safari and Firefox don't work.
+  <header>
+    <div class="bolt"><svg viewBox="0 0 24 24"><path fill="#38bdf8" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+    <div class="eyebrow">BotBench S3 · Firmware</div>
+    <h1 id="title">My BotBench</h1>
+    <p class="subtitle">Everything you've built, newest first. Pick one and put it on your board straight from Chrome.</p>
+  </header>
+
+  <div class="notice bad" id="nobrowser" hidden>
+    <b>This browser can't talk to the board.</b> Open this page in <b>Chrome</b> or <b>Edge</b> (a Chromebook is fine). Safari and Firefox don't work.
   </div>
+  <div class="notice warn" id="loaderror" hidden></div>
 
-  <div class="card" id="empty" hidden>
-    <h2 style="margin-top:0">No firmware yet</h2>
-    <p>Ask the AI to make something for your board, then say <strong>"publish it"</strong>.
-       About 2 minutes later it shows up here.</p>
-    <button class="bigbtn" onclick="load()">Check again</button>
-  </div>
-
-  <div class="note bad" id="loaderror" hidden></div>
-
-  <div class="card" id="picker" hidden>
-    <div class="row">
-      <div>
-        <label for="project">Project</label>
-        <select id="project"></select>
-      </div>
+  <main class="card" id="empty" hidden>
+    <div class="card-pad">
+      <div class="kicker">Nothing here yet</div>
+      <h2 class="title">No firmware yet</h2>
+      <p class="muted">Ask the AI to make something for your board, then say <b>"publish it"</b>. About 2 minutes later it shows up here.</p>
+      <div class="btn-row"><button class="btn btn-primary" onclick="load()">Check again</button>
+        <a class="btn btn-ghost" href="start/">Open the guide</a></div>
     </div>
-    <div style="margin-top:14px">
-      <label for="fw">Firmware (newest at the top)</label>
-      <select id="fw"></select>
-      <div class="count" id="count"></div>
+  </main>
+
+  <main class="card" id="picker" hidden>
+    <div class="build-strip">
+      <span><i class="dot"></i>Newest <b id="s-newest">-</b></span>
+      <span>Builds <b id="s-count">0</b></span>
+      <span>Projects <b id="s-projects">0</b></span>
     </div>
-
-    <dl>
-      <dt>Project</dt><dd id="d-project"></dd>
-      <dt>Built</dt><dd id="d-built"></dd>
-      <dt>What changed</dt><dd id="d-msg"></dd>
-      <dt>Version code</dt><dd id="d-commit"></dd>
-    </dl>
-
-    <div class="install">
-      <esp-web-install-button id="installer">
-        <button slot="activate" class="bigbtn">Put it on my board</button>
-        <span slot="unsupported"><strong>Use Chrome or Edge to install.</strong></span>
-        <span slot="not-allowed"><strong>This page must be opened over https.</strong></span>
-      </esp-web-install-button>
+    <div class="steps">
+      <section class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h2>Pick your firmware</h2>
+          <p>The newest build is at the top. To show your teacher older work, pick a project and look back through its builds.</p>
+          <label class="field" for="project">Project</label>
+          <div class="select-wrap"><select id="project"></select></div>
+          <label class="field" for="fw">Build</label>
+          <div class="select-wrap"><select id="fw"></select></div>
+          <dl class="detail-grid">
+            <dt>Project</dt><dd id="d-project"></dd>
+            <dt>Built</dt><dd id="d-built"></dd>
+            <dt>What changed</dt><dd id="d-msg"></dd>
+            <dt>Version code</dt><dd><code id="d-commit"></code> <span class="small">tell the AI this code to go back to this version</span></dd>
+          </dl>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h2>Plug it in</h2>
+          <p>Connect your BotBench to this computer with a USB cable that carries <i>data</i> (some cables only charge).</p>
+        </div>
+      </section>
+      <section class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h2>Install</h2>
+          <p>Click the button, pick the port in the pop-up (it often says <i>USB JTAG/serial</i> or <i>ESP32-S3</i>), click <b>Connect</b>, then <b>Install</b>. It takes about 30 seconds. Don't unplug it.</p>
+          <div style="margin-top:1rem">
+            <esp-web-install-button id="installer">
+              <button slot="activate" class="flash-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#031120" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Put it on my board</button>
+              <span slot="unsupported" class="muted"><b>Use Chrome or Edge to install.</b></span>
+              <span slot="not-allowed" class="muted"><b>This page must be opened over https.</b></span>
+            </esp-web-install-button>
+          </div>
+          <p class="small" style="margin-top:.8rem">The same pop-up has <b>Logs &amp; Console</b>: it shows what the board prints, which you can copy back to the AI.</p>
+        </div>
+      </section>
     </div>
-    <p class="count">Next to Install, the same window also has <strong>Logs &amp; Console</strong>:
-       it shows what the board prints, which you can copy back to the AI.</p>
-    <p class="count"><button class="link" onclick="load()">Refresh the list</button> (new builds take about 2 minutes)</p>
-  </div>
+  </main>
 
-  <div class="card">
-    <h2 style="margin-top:0">How to put it on the board</h2>
-    <ol>
-      <li>Plug the BotBench into the computer with the USB cable.</li>
-      <li>Pick your firmware above and click <strong>Put it on my board</strong>.</li>
-      <li>Choose the port in the list (it often says <em>USB JTAG/serial</em> or <em>ESP32-S3</em>) and click <strong>Connect</strong>.</li>
-      <li>Click <strong>Install</strong> and wait about 30 seconds. Don't unplug it.</li>
-      <li>The board restarts by itself and runs your project.</li>
-    </ol>
-  </div>
+  <section class="card">
+    <div class="card-pad">
+      <details class="help">
+        <summary>Stuck? Board not found or install stops</summary>
+        <div class="body">
+          <ol>
+            <li>Hold down the <b>BOOT</b> button on the ESP32.</li>
+            <li>While holding it, press and let go of <b>RESET</b> (also called EN or RST).</li>
+            <li>Let go of BOOT, then click <b>Put it on my board</b> again.</li>
+            <li>When it finishes, press <b>RESET</b> once so the new firmware starts.</li>
+          </ol>
+          <p>Still stuck? Try another USB cable, or ask a club helper. New builds take about 2 minutes to appear: <a href="#" onclick="load();return false">refresh the list</a>.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
-  <div class="card">
-    <details>
-      <summary>Stuck? The board doesn't show up, or Install stops</summary>
-      <ol>
-        <li>Hold down the <strong>BOOT</strong> button on the ESP32.</li>
-        <li>While still holding it, press and let go of <strong>RESET</strong> (also called EN or RST).</li>
-        <li>Let go of BOOT, then try <strong>Put it on my board</strong> again.</li>
-        <li>After installing, press <strong>RESET</strong> once so the new firmware starts.</li>
-      </ol>
-      <p>Still stuck? Try a different USB cable (some only charge), or ask a club helper.</p>
-    </details>
-  </div>
-
-  <p class="count" id="repolink"></p>
-</main>
+  <footer>
+    <div>Mustang Way Robots · BotBench S3</div>
+    <div><a href="start/">Student guide</a> · <a id="footcode" href="https://github.com/">Code on GitHub</a></div>
+  </footer>
 
 <script>
   const $ = (id) => document.getElementById(id);
   let items = [];
 
-  // Show who owns this page and link back to their project on GitHub
   (function () {
     const host = location.hostname;
     if (host.endsWith(".github.io")) {
       const owner = host.replace(".github.io", "");
       const repo = location.pathname.split("/").filter(Boolean)[0] || "";
-      $("who").textContent = owner + "'s firmware. Everything built so far, newest first.";
       const url = "https://github.com/" + owner + "/" + repo;
-      $("repolink").innerHTML = 'Your project on GitHub: <a href="' + url + '">' + url + "</a>";
+      $("codelink").href = url; $("footcode").href = url;
+      $("title").textContent = owner + "'s BotBench";
+      document.title = owner + "'s BotBench | Firmware";
     }
     if (!("serial" in navigator)) $("nobrowser").hidden = false;
   })();
 
   function when(iso) {
-    const d = new Date(iso);
-    return d.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   }
 
   function fillFirmware() {
@@ -159,7 +146,6 @@
       o.textContent = when(i.built) + "  ·  " + i.project + "  ·  " + i.message;
       $("fw").appendChild(o);
     }
-    $("count").textContent = shown.length + (shown.length === 1 ? " build" : " builds");
     showSelected();
   }
 
@@ -169,7 +155,7 @@
     $("d-project").textContent = i.project;
     $("d-built").textContent = when(i.built);
     $("d-msg").textContent = i.message;
-    $("d-commit").textContent = (i.commit || "") + "  (tell the AI this code to go back to this version)";
+    $("d-commit").textContent = i.commit || "-";
     $("installer").setAttribute("manifest", i.manifest);
   }
 
@@ -181,20 +167,23 @@
       items = await r.json();
     } catch (e) {
       items = [];
-      if (location.protocol !== "file:") {
-        $("loaderror").textContent = "Couldn't load the firmware list (" + e.message + "). Try again in a minute.";
-        $("loaderror").hidden = false;
-      }
+      $("loaderror").textContent = "Couldn't load your firmware list (" + e.message + "). Try again in a minute.";
+      $("loaderror").hidden = false;
     }
     items.sort((a, b) => (a.built < b.built ? 1 : -1));
     $("empty").hidden = items.length > 0;
     $("picker").hidden = items.length === 0;
     if (!items.length) return;
 
-    const keep = $("project").value || "*";
     const projects = [...new Set(items.map((i) => i.project))].sort();
-    $("project").innerHTML = '<option value="*">All projects</option>' +
-      projects.map((p) => '<option value="' + p.replace(/"/g, "") + '">' + p.replace(/</g, "&lt;") + "</option>").join("");
+    $("s-newest").textContent = when(items[0].built);
+    $("s-count").textContent = items.length;
+    $("s-projects").textContent = projects.length;
+
+    const keep = $("project").value || "*";
+    $("project").innerHTML = "";
+    const all = document.createElement("option"); all.value = "*"; all.textContent = "All projects"; $("project").appendChild(all);
+    for (const p of projects) { const o = document.createElement("option"); o.value = p; o.textContent = p; $("project").appendChild(o); }
     $("project").value = projects.includes(keep) ? keep : "*";
     fillFirmware();
   }
