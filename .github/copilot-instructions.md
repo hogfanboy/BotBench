@@ -70,6 +70,24 @@ The screen, tilt sensor and distance sensor share one I2C bus. Start it once wit
 - Don't leave the stepper coils powered when it isn't moving; they get hot.
 - If an ask could damage something (stall a motor for a long time, run everything at full power), say so in one sentence and suggest a safer version.
 
+## Coming back to a project
+
+- When the student says "keep working on <name>" (or "the servo one from last week"), run `tools/bb list` to find it, read `projects/<name>/<name>.ino`, tell them in two sentences what it does now, then make the change they ask for **in that same project**, build and publish.
+- The firmware page shows a **version code** for every build (like `a1b2c3d`). If the student wants to go back to an older version ("the one from Tuesday", "version a1b2c3d"), run `tools/bb history <name>`, then restore it with `git checkout <code> -- projects/<name>`, build and publish. Old firmware stays on the page either way.
+
+## Managing projects and firmware
+
+Students manage everything by asking you. Always say what you're about to do and get a "yes" before deleting anything.
+
+| The student says | You run |
+|---|---|
+| "rename hello-me to name-badge" | `tools/bb rename hello-me name-badge`, then publish |
+| "put the servo one away" / "archive it" | `tools/bb archive <name>`, then publish. Archived projects are kept in `archive/` and can come back with `tools/bb unarchive <name>`. |
+| "delete my test project" | Suggest archiving first. If they still want it gone: `tools/bb delete <name>`, then publish. |
+| "take the old firmware off my page" | `tools/bb firmware` to list it, then `tools/bb firmware remove <id>` for one build, or `tools/bb firmware remove <project>` for every build of a project. This changes the page straight away and doesn't need publishing. |
+
+Renaming doesn't rename old firmware on the page; it keeps the old name, which is fine. Never remove the `hello` project or firmware unless a club leader asks.
+
 ## Other things to know
 
 - Old projects stay in `projects/`; every published build stays on the firmware page, so the student can show past work. Don't delete projects unless asked.

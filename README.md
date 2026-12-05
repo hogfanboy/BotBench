@@ -104,6 +104,23 @@ The AI will write the code, check it, and publish it. When it asks to run a comm
 
 When you finish, close the browser tab. The codespace stops by itself after a while. (Free accounts get about 60 hours a month of codespace time.)
 
+## Coming back days later
+
+Your work is saved on GitHub, so nothing is lost when you close the tab.
+
+1. Go to **[github.com/codespaces](https://github.com/codespaces)** and click your **botbench** codespace. (If it's gone, which happens after 30 days unused, open your copy and make a new one with **Code → Codespaces → Create codespace on main**. Your projects are all still there.)
+2. Tell the AI which project: *"Let's keep working on hello-me. Now make the ring flash when I press Button 1."*
+3. Not sure of the name? Ask: *"What projects do I have?"*
+4. Want an older version back? Every firmware on your firmware page shows a **version code**. Tell the AI: *"Go back to version a1b2c3d of hello-me."*
+
+## Tidying up
+
+Just ask the AI. It checks with you before deleting anything.
+
+- *"Rename hello-me to name-badge."*
+- *"Archive the servo-test project."* (Put away, not deleted. You can ask for it back.)
+- *"Take the old hello-me firmware off my firmware page."*
+
 ## Showing your teacher
 
 Every firmware you've ever published stays on your firmware page, newest at the top. To show your work, open the page, pick a project from the **Project** list (or scroll the firmware list), and put it on the board.

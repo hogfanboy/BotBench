@@ -6,6 +6,13 @@
   bb build <name>       compile a project and report errors in plain words
   bb list               list the projects
   bb publish "<what>"   save and send the work to GitHub; the firmware page updates in about 2 minutes
+  bb rename <old> <new> rename a project (its old firmware keeps the old name on the firmware page)
+  bb archive <name>     move a project to archive/ (kept, but no longer built)
+  bb unarchive <name>   bring an archived project back to projects/
+  bb delete <name>      delete a project's code (git history still has it)
+  bb firmware                       list the firmware on the firmware page
+  bb firmware remove <id|project>   take firmware off the firmware page (one build, or every build of a project)
+  bb history <name>     list the saved versions of a project (version code, date, what changed)
 """
 import os, re, subprocess, sys, shutil
 from pathlib import Path
@@ -13,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ROOT / "projects"
 BUILD = ROOT / "build"
+ARCHIVE = ROOT / "archive"
 
 # One place for every version. Change these only after testing on a real board.
 FQBN = "esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=8M,PSRAM=enabled,PartitionScheme=default_8MB"
@@ -102,6 +110,93 @@ def publish(message):
     print("Then open your firmware page and pick it from the list.")
 
 
+def git(*args, **kw):
+    return run(["git", *args], cwd=kw.pop("cwd", ROOT), **kw)
+
+
+def need_project(name, where=PROJECTS):
+    if not (where / name).is_dir():
+        sys.exit(f"There is no project called '{name}' in {where.name}/.")
+
+
+def rename(old, new_name):
+    need_project(old)
+    if not NAME_RE.match(new_name):
+        sys.exit("Project names use lowercase letters, numbers and dashes, and start with a letter.")
+    if (PROJECTS / new_name).exists():
+        sys.exit(f"projects/{new_name} already exists.")
+    git("mv", f"projects/{old}", f"projects/{new_name}", check=True)
+    ino = PROJECTS / new_name / f"{old}.ino"
+    if ino.exists():
+        git("mv", str(ino.relative_to(ROOT)), f"projects/{new_name}/{new_name}.ino", check=True)
+    print(f"Renamed {old} to {new_name}. Publish to build it under the new name.")
+
+
+def archive(name):
+    need_project(name)
+    ARCHIVE.mkdir(exist_ok=True)
+    if (ARCHIVE / name).exists():
+        sys.exit(f"archive/{name} already exists.")
+    git("mv", f"projects/{name}", f"archive/{name}", check=True)
+    print(f"Moved {name} to archive/. Its firmware stays on the firmware page.")
+
+
+def unarchive(name):
+    need_project(name, ARCHIVE)
+    if (PROJECTS / name).exists():
+        sys.exit(f"projects/{name} already exists.")
+    git("mv", f"archive/{name}", f"projects/{name}", check=True)
+    print(f"{name} is back in projects/.")
+
+
+def delete(name):
+    need_project(name)
+    git("rm", "-r", "-q", "-f", f"projects/{name}", check=True)
+    shutil.rmtree(PROJECTS / name, ignore_errors=True)
+    print(f"Deleted projects/{name}. Its firmware stays on the firmware page unless you remove it too.")
+
+
+def history(name):
+    git("log", "--date=format:%a %b %d %H:%M", "--format=%h  %ad  %s", "--", f"projects/{name}", f"archive/{name}")
+
+
+def firmware(args):
+    import json, tempfile
+    tmp = Path(tempfile.mkdtemp())
+    git("fetch", "-q", "origin", "gh-pages", check=True)
+    git("worktree", "add", "-q", "-f", str(tmp / "pages"), "origin/gh-pages", check=True)
+    pages = tmp / "pages"
+    try:
+        list_file = pages / "firmware" / "list.json"
+        items = json.loads(list_file.read_text())
+        if not args:
+            for i in items:
+                print(f"{i['id']}  {i['project']}  {i['message']}")
+            return
+        if args[0] != "remove" or len(args) != 2:
+            sys.exit("Use: bb firmware remove <id or project>")
+        target = args[1]
+        gone = [i for i in items if i["id"] == target or i["project"] == target]
+        if not gone:
+            sys.exit(f"No firmware matches '{target}'. Run 'bb firmware' to see the list.")
+        keep = [i for i in items if i not in gone]
+        list_file.write_text(json.dumps(keep, indent=2))
+        for i in gone:
+            shutil.rmtree(pages / "firmware" / i["id"], ignore_errors=True)
+        git("checkout", "-q", "-B", "gh-pages", cwd=pages, check=True)
+        git("add", "-A", cwd=pages, check=True)
+        git("commit", "-q", "-m", f"Remove firmware: {target}", cwd=pages, check=True)
+        for _ in range(3):
+            if git("push", "-q", "origin", "gh-pages", cwd=pages).returncode == 0:
+                print(f"Removed {len(gone)} firmware build(s). The page updates in about a minute.")
+                return
+            git("pull", "-q", "--rebase", "origin", "gh-pages", cwd=pages)
+        sys.exit("Couldn't save the change to the firmware page. Try again in a minute.")
+    finally:
+        git("worktree", "remove", "-f", str(pages))
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] in ("-h", "--help", "help"):
         print(__doc__); return
@@ -111,6 +206,12 @@ def main(argv):
     elif cmd == "build" and len(args) == 1: build(args[0])
     elif cmd == "list": print("\n".join(projects()))
     elif cmd == "publish" and len(args) >= 1: publish(" ".join(args))
+    elif cmd == "rename" and len(args) == 2: rename(*args)
+    elif cmd == "archive" and len(args) == 1: archive(args[0])
+    elif cmd == "unarchive" and len(args) == 1: unarchive(args[0])
+    elif cmd == "delete" and len(args) == 1: delete(args[0])
+    elif cmd == "history" and len(args) == 1: history(args[0])
+    elif cmd == "firmware": firmware(args)
     else: print(__doc__); sys.exit(1)
 
 
