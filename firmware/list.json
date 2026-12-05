@@ -1,14 +1,5 @@
 [
   {
-    "id": "20261205-001408-hello-me",
-    "project": "hello-me",
-    "built": "2026-12-05T00:14:08+00:00",
-    "message": "Hog name on screen with green LED ring",
-    "commit": "c31b80f",
-    "manifest": "firmware/20261205-001408-hello-me/manifest.json",
-    "bytes": 8388608
-  },
-  {
     "id": "20261204-172252-hello",
     "project": "hello",
     "built": "2026-12-04T17:22:52+00:00",
