@@ -71,7 +71,8 @@ Your firmware page is a website that lists everything you've built, so you can p
 
 1. Go back to the codespace tab. When it's ready, there's a **Chat** panel on the right.
 2. Click the **⤢ maximise** button at the top-right corner of the Chat panel, so the chat fills the screen. **Ignore everything else.** The AI looks after the code and files for you.
-3. Type `hi` and press Enter. If it asks you to sign in or to turn on Copilot, say yes.
+3. Type `hi` and click the **↑ send arrow** (bottom-right of the chat box). If Enter doesn't send, the arrow always does. If it asks you to sign in or to turn on Copilot, say yes.
+4. Leave the chat settings as they are (*Interactive*, *Manual permissions*). "Manual permissions" means the AI asks before it does some things: click **Allow** when it does.
 
 ## Step 7: Your first project
 
