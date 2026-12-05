@@ -85,6 +85,7 @@
       <dt>Project</dt><dd id="d-project"></dd>
       <dt>Built</dt><dd id="d-built"></dd>
       <dt>What changed</dt><dd id="d-msg"></dd>
+      <dt>Version code</dt><dd id="d-commit"></dd>
     </dl>
 
     <div class="install">
@@ -168,6 +169,7 @@
     $("d-project").textContent = i.project;
     $("d-built").textContent = when(i.built);
     $("d-msg").textContent = i.message;
+    $("d-commit").textContent = (i.commit || "") + "  (tell the AI this code to go back to this version)";
     $("installer").setAttribute("manifest", i.manifest);
   }
 
