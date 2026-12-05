@@ -151,7 +151,7 @@ def unarchive(name):
 
 def delete(name):
     need_project(name)
-    git("rm", "-r", "-q", "-f", f"projects/{name}", check=True)
+    git("rm", "-r", "-q", "-f", "--ignore-unmatch", f"projects/{name}", check=True)
     shutil.rmtree(PROJECTS / name, ignore_errors=True)
     print(f"Deleted projects/{name}. Its firmware stays on the firmware page unless you remove it too.")
 
