@@ -6,6 +6,8 @@ BotBench S3 is a robotics board with a computer chip (an ESP32) and lots of part
 
 ## 👉 Start here
 
+**Easier to read:** the same guide as a web page, which also fills in your own links: **[hogfanboy.github.io/BotBench/start](https://hogfanboy.github.io/BotBench/start/)**
+
 **This page is your guide.** The address is **github.com/hogfanboy/BotBench**. Work down it one step at a time, with a club helper.
 
 - **Keep this page open.** When a step has a link, hold **Ctrl** (on a Chromebook too) and click it, so it opens in a new tab. Come back to this tab for the next step.
