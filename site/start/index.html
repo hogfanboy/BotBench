@@ -233,6 +233,11 @@
   // The template students copy. Change this one line if the template repo moves.
   const TEMPLATE = { owner: "hogfanboy", repo: "BotBench" };
   const $ = (id) => document.getElementById(id);
+  // This guide lives only on the club's site. A student's copy of it sends them there instead.
+  const clubHost = TEMPLATE.owner.toLowerCase() + ".github.io";
+  if (location.hostname.endsWith(".github.io") && location.hostname !== clubHost) {
+    location.replace("https://" + clubHost + "/" + TEMPLATE.repo + "/start/");
+  }
   const src = "https://github.com/" + TEMPLATE.owner + "/" + TEMPLATE.repo;
   $("srclink").href = src; $("footsrc").href = src;
   $("copybtn").href = "https://github.com/new?template_name=" + TEMPLATE.repo + "&template_owner=" + TEMPLATE.owner;
